@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>Booking</title>
+
+        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+        <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    </head>
+    <body>
+        <p id="icon">icon</p>
+        
+        <form id="form" style="display: none;">
+
+            <div class="form-row">
+                <label for="date">Date</label>
+                <input
+                    type="text"
+                    id="date"
+                    placeholder="Select a date"
+                    autocomplete="off"
+                    readonly
+                >
+            </div>
+
+            <div class="form-row">
+                <label for="name">Name</label>
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter your name"
+                    autocomplete="name"
+                >
+            </div>
+
+            <div class="form-row">
+                <label for="email">Email</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                >
+            </div>
+
+            <div class="form-row">
+                <span></span>
+                <p id="status" aria-live="polite"></p>
+            </div>
+
+            <div class="form-row">
+                <span></span>
+                <button id="bookButton" type="button">
+                    Book
+                </button>
+            </div>
+
+        </form>
+
+        <span class="loader" aria-label="Loading"></span>
+
+        <script src="script.js"></script>
+
+    </body>
+</html>

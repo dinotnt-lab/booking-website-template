@@ -1,0 +1,176 @@
+* {
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #f4f6f8;
+    color: #222;
+}
+
+#form {
+    width: min(500px, calc(100% - 30px));
+
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    padding: 30px;
+
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    align-items: center;
+    gap: 15px;
+}
+
+.form-row label,
+.form-row span {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.form-row input {
+    width: 100%;
+    height: 42px;
+
+    padding: 0 12px;
+
+    border: 1px solid #ccc;
+    border-radius: 7px;
+
+    background: white;
+    color: #222;
+
+    font-size: 15px;
+
+    outline: none;
+
+    transition:
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.form-row input:hover {
+    border-color: #aaa;
+}
+
+.form-row input:focus {
+    border-color: #ff3d00;
+    box-shadow: 0 0 0 3px rgba(255, 61, 0, 0.12);
+}
+
+#status {
+    grid-column: 2;
+
+    margin: 0;
+
+    min-height: 20px;
+
+    font-size: 14px;
+}
+
+#status.error {
+    color: #d32f2f;
+}
+
+#status.success {
+    color: #218838;
+}
+
+#status.processing {
+    color: #555;
+}
+
+#bookButton {
+    grid-column: 2;
+
+    width: 100%;
+    height: 44px;
+
+    border: none;
+    border-radius: 7px;
+
+    background: #ff3d00;
+    color: white;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.15s ease,
+        transform 0.1s ease;
+}
+
+#bookButton:hover:not(:disabled) {
+    background: #e63600;
+}
+
+#bookButton:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+#bookButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.loader {
+    width: 48px;
+    height: 48px;
+
+    border: 5px solid #ddd;
+    border-bottom-color: #ff3d00;
+
+    border-radius: 50%;
+
+    animation: rotation 1s linear infinite;
+}
+
+@keyframes rotation {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 500px) {
+    #form {
+        padding: 20px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 7px;
+    }
+
+    #status,
+    #bookButton {
+        grid-column: 1;
+    }
+}
+
+#icon {
+    right: 20px;
+    top: 10px;
+    position: absolute;
+}
